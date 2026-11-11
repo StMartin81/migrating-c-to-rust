@@ -5,7 +5,10 @@ pub fn last_byte(bytes: &[u8]) -> Option<u8> {
     // `get_unchecked` skips the bounds check that indexing does, which makes it
     // an `unsafe` function: you have to call it from an `unsafe` block, and it
     // is on you to pass an index that is in bounds.
-    todo!()
+    if bytes.len() == 0 {
+        return None;
+    }
+    unsafe { Some(*bytes.get_unchecked(bytes.len() - 1)) }
 }
 
 #[cfg(test)]
