@@ -6,7 +6,11 @@
 /// initialized `i32`s that nothing else accesses during the call.
 pub unsafe fn swap_values(a: *mut i32, b: *mut i32) {
     // TODO: swap the two values, reading and writing through the pointers.
-    todo!()
+    unsafe {
+        let tmp = *a;
+        *a = *b;
+        *b = tmp;
+    }
 }
 
 #[cfg(test)]
